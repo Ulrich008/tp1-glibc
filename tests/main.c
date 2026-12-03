@@ -6,13 +6,16 @@
 
 int main(void)
 {
-	char nom[8];
-	mini_printf("Votre nom ? \n");
-	ssize_t n = mini_scanf(nom, sizeof nom);
-	if (n < 0)
-	mini_exit(1);
-	mini_printf("Bonjour ");
-	mini_printf(nom);
-	mini_printf("\n");
-	mini_exit(0);
+	int *t = mini_calloc(sizeof(int), 5);        /* un tableau de 5 entiers */
+	if (t == NULL) {
+		printf("mini_calloc a echoue\n");
+		return 1;
+	}
+	printf("adresse du tableau : %p\n", (void *)t);
+	for (int i = 0; i < 5; i++)
+		t[i] = i * 10;
+	for (int i = 0; i < 5; i++)
+		printf("t[%d] = %d\n", i, t[i]);
+	return 0;
+
 }

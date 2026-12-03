@@ -71,49 +71,118 @@ void *mini_memset(void *dst, int c, size_t n)
 	return dst;
 }
 
+/* Exercice 19 : brouillons */
+int essai_strlen(char *s)
+{
+	int len = 0;
+	while (s[len] != '\0') {
+		len++;
+	}
+	return len;
+}
+
+int essai_strcpy(char *s, char *d)
+{
+	int i = 0;
+	while (s[i] != '\0') {
+		d[i] = s[i];
+		i++;
+	}
+	d[i] = '\0';
+	return i;
+}
+
+int essai_strcmp(char *s1, char *s2)
+{
+	int i = 0;
+	while (s1[i] != '\0' && s2[i] != '\0') {
+		if (s1[i] != s2[i]) {
+			return s1[i] - s2[i];
+		}
+		i++;
+	}
+	return s1[i] - s2[i];
+}
+
+
 /* Exercice 20. */
 size_t mini_strlen(const char *s)
 {
-	(void)s;
-	return 0;
+	size_t len = 0;
+	while (s[len] != '\0') {
+		len++;
+	}
+	return len;
 }
 
 int mini_strcmp(const char *s1, const char *s2)
 {
-	(void)s1; (void)s2;
-	return 0;
+	size_t i  = 0;
+	while(s1[i] != '\0' && s2 [i] != '\0'){
+		if(s1[i] != s2[i])
+		{
+			return (int)(unsigned char)s1[i] - (int)(unsigned char)s2[i];
+		}
+		i++;
+	}
+	return (int)(unsigned char)s1[i] - (int)(unsigned char)s2[i];
 }
 
 int mini_strncmp(const char *s1, const char *s2, size_t n)
 {
-	(void)s1; (void)s2; (void)n;
+	for (size_t i = 0; i < n; i++) {
+		if (s1[i] == '\0' && s2[i] == '\0') {
+			return 0;
+		}
+		if (s1[i] != s2[i]) {
+			return (int)(unsigned char)s1[i] - (int)(unsigned char)s2[i];
+		}
+	}
 	return 0;
 }
 
 void *mini_memcpy(void *dst, const void *src, size_t n)
 {
-	(void)src; (void)n;
+	unsigned char *d = dst;
+	const unsigned char *s = src;
+	for (size_t i = 0; i < n; i++) {
+		d[i] = s[i];
+	}
 	return dst;
 }
 
 size_t mini_strlcpy(char *dst, const char *src, size_t size)
 {
-	(void)dst; (void)src; (void)size;
-	return 0;
+	size_t n = mini_strlen(src);
+	if (size == 0) {
+		return n;
+	}
+	size_t to_copy = (n < size - 1) ? n : size - 1;
+	mini_memcpy(dst, src, to_copy);
+	dst[to_copy] = '\0';
+	return n;
 }
 
 const char *mini_strstr(const char *meule, const char *aiguille)
 {
-	(void)meule; (void)aiguille;
+	size_t len_aiguille = mini_strlen(aiguille);
+	if (len_aiguille == 0) {
+		return meule;
+	}
+
+	for (size_t i = 0; meule[i] != '\0'; i++) {
+		size_t j = 0;
+		while (aiguille[j] != '\0' && meule[i + j] == aiguille[j]) {
+			j++;
+		}
+		if (aiguille[j] == '\0') {
+			return &meule[i];
+		}
+	}
 	return NULL;
 }
 
 /* Exercice 21. */
-size_t mini_itoa(long valeur, char *buf, size_t taille)
-{
-	(void)valeur; (void)buf; (void)taille;
-	return 0;
-}
 
 int mini_atoi(const char *s, long *resultat)
 {
