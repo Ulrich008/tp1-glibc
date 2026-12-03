@@ -1,0 +1,74 @@
+# fichiers-programmation-systeme-tp1-tp1-f
+
+Programmation système — TP 1 — Mini-GLIBC : une bibliothèque C minimale — Fichie
+
+
+Exercice 2 – Découvrir les fichiers fournis
+
+
+**a) Comparaison des adresses**
+L'adresse « zone obtenue » est égale à l'adresse « avant ».
+l'augmentation.
+
+**b) Vérification de la différence entre les adresses**
+
+Avant : `0x618a3af41000`
+
+Après : `0x618a3af41064`
+
+La différence est :
+
+`0x618a3af41064 - 0x618a3af41000 = 0x64`
+
+Or, `0x64` en hexadécimal correspond à `100` en décimal.
+
+Le tas a donc bien grandi de 100 octets.
+
+**c) Affichage de la valeur retournée en cas d'échec**
+
+Lorsqu'un appel à `sbrk` échoue, il retourne `(void *)-1`, qui correspond à la valeur `-1` interprétée comme une adresse.
+
+Lors de son affichage avec le format `%p`, cette valeur apparaît sous la forme `0xffffffffffffffff` sur une architecture 64 bits, ce qui correspond à la représentation hexadécimale de la valeur `-1` sur 64 bits (tous les bits sont à 1).
+
+Exercice 3 – Une première version de mini_calloc
+
+
+Exercice 4 – Remplir la zone de zéros
+Il est utile de remplir la zone mémoire avec des zéros avant de la donner, car cela permet de garantir que la mémoire allouée est initialisée et ne contient pas de données résiduelles.
+
+Exercice 5 – Que fait vraiment free ?
+a) Après free(p), la mémoire n'est généralement pas rendue immédiatement au noyau. Elle est marquée comme libre par le gestionnaire de mémoire du programme, afin de pouvoir être réutilisée lors d'une prochaine allocation. Le tas ne rétrécit donc pas nécessairement.
+
+b) Si les zones A, B et C ont été allouées dans cet ordre et que B est libérée alors que C se trouve toujours après B, on ne peut pas simplement rendre B au noyau en reculant la limite du tas avec sbrk(). En effet, sbrk() permet de déplacer la fin du tas et, en reculant cette limite au niveau de B, on risquerait également de supprimer la zone C, qui est encore utilisée.
+
+Exercice 8
+
+Lors du premier appel :
+- la zone est effacée ;
+- son statut passe à 0.
+Lors du deuxième appel :
+- la fiche est toujours présente dans la liste ;
+- l'adresse correspond toujours ;
+- la zone est de nouveau remplie de zéros ;
+- son statut reste à 0.
+
+Est-ce grave ?
+Ma  fonction tolère ce deuxième appel, mais cela ne signifie pas que la double libération est sans danger en général. Dans la vraie bibliothèque C, appeler free deux fois sur la même adresse constitue un comportement indéfini. Cela peut provoquer des corruptions mémoire ou être exploité par un attaquant.
+
+b)
+ne zone mémoire peut contenir des informations sensibles, par exemple :
+- un mot de passe ;
+- une clé cryptographique ;
+- un jeton d'authentification.
+Si on marque simplement cette zone comme libre sans effacer son contenu, les anciennes données peuvent rester en mémoire et être accessibles lors d'une réutilisation incorrecte de cette zone.
+
+Voici l'instruction  qui permet de le faire 
+
+mini_memset(current->zone, 0, current->size);
+
+
+Exercice 9:
+
+4) Lorsqu'une zone est libérée, son contenu peut rester en mémoire.
+
+
