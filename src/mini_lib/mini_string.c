@@ -6,7 +6,8 @@
 #include "mini_lib.h"
 
 /* Exercice 13 : declarez ici les deux variables globales du tampon d'affichage (buffer et ind). */
-
+static char *buffer = NULL;
+static size_t ind  = 0;
 /* Exercice 14. */
 void mini_printf(const char *msg)
 {
