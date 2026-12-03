@@ -16,5 +16,5 @@ int main(void)
 		t[i] = i * 10;
 	for (int i = 0; i < 5; i++)
 		printf("t[%d] = %d\n", i, t[i]);
-	return 0;
+	mini_exit(0);
 }

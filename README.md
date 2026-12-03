@@ -72,3 +72,8 @@ Exercice 9:
 4) Lorsqu'une zone est libérée, son contenu peut rester en mémoire.
 
 
+Exercice 12
+
+La fonction _exit est l'appel système (section 2 du manuel), tandis que exit est une fonction de la bibliothèque standard C (section 3) qui effectue plusieurs opérations de nettoyage avant d'appeler finalement _exit.
+
+
