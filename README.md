@@ -82,4 +82,11 @@ a) Le texte « fin sans retour » se trouve dans le tampon (buffer) au moment o�
 
 b) Le texte « sans retour a la ligne, » s'affiche quand même parce qu'il est suivi de « suite de la ligne » puis de '\n'. Le '\n' final déclenche le flush du tampon, donc tout ce qui précède (y compris « sans retour a la ligne, ») est écrit.
 
+Exercice 16 :
+Les quatre write correspondent ainsi aux appels à mini_printf :
+- 1er write : dû à mini_printf("ligne 1\n") - le '\n' déclenche le flush
+- 2ème write : dû à mini_printf("ligne 2\n") - le '\n' déclenche le flush
+- 3ème write : dû à mini_printf("\n") après "suite de la ligne" - le '\n' déclenche le flush du tampon qui contenait "sans retour a la ligne, suite de la ligne"
+- 4ème write : dû à mini_exit - il vide le tampon qui contenait "fin sans retour"
 
+Sans tampon, il y aurait eu six write (un pour chaque appel à mini_printf). Le tampon permet de regrouper plusieurs écritures en un seul appel système .

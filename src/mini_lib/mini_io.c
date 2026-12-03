@@ -32,7 +32,8 @@ int mini_write_all(int fd, const void *buf, size_t n)
 /* Exercice 12 (puis completee aux exercices 16 et 28). */
 void mini_exit(int code)
 {
-	_exit(code);
+	mini_flush_stdout(); //exo 16
+		_exit(code);
 }
 
 /* Exercice 24. */
