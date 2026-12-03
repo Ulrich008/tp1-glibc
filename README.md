@@ -76,4 +76,10 @@ Exercice 12
 
 La fonction _exit est l'appel système (section 2 du manuel), tandis que exit est une fonction de la bibliothèque standard C (section 3) qui effectue plusieurs opérations de nettoyage avant d'appeler finalement _exit.
 
+Exercice 15 :
+
+a) Le texte « fin sans retour » se trouve dans le tampon (buffer) au moment où le programme se termine. Il n'a pas été écrit car il n'y a pas de '\n' pour déclencher le flush automatique, et le programme s'est terminé avant que le tampon ne soit plein.
+
+b) Le texte « sans retour a la ligne, » s'affiche quand même parce qu'il est suivi de « suite de la ligne » puis de '\n'. Le '\n' final déclenche le flush du tampon, donc tout ce qui précède (y compris « sans retour a la ligne, ») est écrit.
+
 
