@@ -1,6 +1,7 @@
 /* TP 1 - mini_string.c : affichage et chaines de caracteres (partie 2 du sujet, exercices 13 a 22 ; mini_memset : exercice 4).
    SQUELETTE : les fonctions existent pour que tout compile, mais elles ne font encore rien. */
 #include <errno.h>
+#include <limits.h>
 #include <stddef.h>
 #include <unistd.h>
 #include "mini_lib.h"
@@ -50,11 +51,14 @@ int mini_flush_stdout(void)
 /* Exercices 17 et 18. */
 ssize_t mini_scanf(char *buffer, size_t size_buffer)
 {
-	ssize_t n = read(STDOUT_FILENO, buffer, size_buffer);
-	if (n  == -1)
-	{
+	if (size_buffer == 0) {
 		return -1;
 	}
+	ssize_t n = read(STDIN_FILENO, buffer, size_buffer - 1);
+	if (n == -1) {
+		return -1;
+	}
+	buffer[n] = '\0';
 	return n;
 }
 
@@ -183,15 +187,88 @@ const char *mini_strstr(const char *meule, const char *aiguille)
 }
 
 /* Exercice 21. */
+size_t mini_itoa(long valeur, char *buf, size_t taille)
+{
+	char temp[24];
+	size_t i = 0;
+	int negatif = 0;
+	unsigned long abs_val;
+
+	if (valeur < 0) {
+		negatif = 1;
+		abs_val = (unsigned long)(-valeur);
+	} else {
+		abs_val = (unsigned long)valeur;
+	}
+
+	do {
+		temp[i++] = '0' + (abs_val % 10);
+		abs_val /= 10;
+	} while (abs_val > 0);
+
+	if (negatif) {
+		temp[i++] = '-';
+	}
+
+	if (i + 1 > taille) {
+		return 0;
+	}
+
+	for (size_t j = 0; j < i; j++) {
+		buf[j] = temp[i - 1 - j];
+	}
+	buf[i] = '\0';
+	return i;
+}
 
 int mini_atoi(const char *s, long *resultat)
 {
-	(void)s; (void)resultat;
-	return -1;
+	if (s == NULL || s[0] == '\0') {
+		return -1;
+	}
+
+	int negatif = 0;
+	size_t i = 0;
+
+	if (s[0] == '-') {
+		negatif = 1;
+		i = 1;
+		if (s[1] == '\0') {
+			return -1;
+		}
+	}
+
+	long nombre = 0;
+	while (s[i] != '\0') {
+		if (s[i] < '0' || s[i] > '9') {
+			return -1;
+		}
+		int chiffre = s[i] - '0';
+		if (nombre > (LONG_MAX - chiffre) / 10) {
+			return -1;
+		}
+		nombre = nombre * 10 + chiffre;
+		i++;
+	}
+
+	if (negatif) {
+		nombre = -nombre;
+	}
+	*resultat = nombre;
+	return 0;
 }
 
 /* Exercice 22. */
 void mini_perror(const char *message)
 {
-	(void)message;
+	int e = errno;
+	char buf[24];
+	size_t len = mini_itoa(e, buf, sizeof(buf));
+	if (len == 0) {
+		return;
+	}
+	mini_write_all(STDERR_FILENO, message, mini_strlen(message));
+	mini_write_all(STDERR_FILENO, ": erreur ", 9);
+	mini_write_all(STDERR_FILENO, buf, len);
+	mini_write_all(STDERR_FILENO, "\n", 1);
 }
