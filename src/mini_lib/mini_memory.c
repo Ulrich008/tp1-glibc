@@ -19,22 +19,44 @@ struct malloc_element {
  static struct malloc_element *malloc_list = NULL;
 
 /* Exercices 3, 4, 7, 9 et 11. */
+/* Exercice 11 (facultatif): fonction*/
+static size_t arrondi(size_t n) {
+    size_t reste = n % 16;
+    if (reste == 0) {
+        return n;
+    }
+    if (n > SIZE_MAX - 16) {
+        return n;
+    }
+    return n + (16 - reste);
+}
 
 
 void *mini_calloc(size_t size_element, size_t number_element)
+
 {
 	/* Les deux lignes suivantes evitent un avertissement tant que les parametres ne servent pas :
 	   supprimez-les quand vous ecrivez le vrai code. */
 	// (void)size_element;
 	// (void)number_element;
 
+	/* Exercice 11:Dépassement contre la multiplication*/
+	if(size_element == 0 || number_element == 0)
+	{
+		return NULL;
+	}
+	if(number_element > SIZE_MAX / size_element)
+	{
+		errno = ENOMEM;
+		return NULL;
+	}
 	size_t taille = size_element * number_element;
 /* Exercices 3*/
 	struct malloc_element *current = malloc_list;
 
 	while(current != NULL)
 	{
-		if(current->status == 0 && current->size == taille)
+		if(current->status == 0 && current->size >= taille)
 		{
 			current->status = 1;
 			mini_memset(current->zone, 0 , current->size);
@@ -44,9 +66,15 @@ void *mini_calloc(size_t size_element, size_t number_element)
 		current = current->next_malloc;
 	}
 
+	size_t struct_size = arrondi(sizeof(struct malloc_element));
+	if (taille > SIZE_MAX - struct_size) {
+		errno = ENOMEM;
+		return NULL;
+	}
+
+
 	void *p = sbrk((intptr_t)(sizeof(struct malloc_element)+taille));
 
-	
 	if(p == (void *)-1)
 	{
 		errno = ENOMEM;
