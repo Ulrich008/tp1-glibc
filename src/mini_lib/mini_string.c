@@ -11,13 +11,40 @@ static size_t ind  = 0;
 /* Exercice 14. */
 void mini_printf(const char *msg)
 {
-	(void)msg;   /* a supprimer quand vous ecrivez le vrai code */
+	if(buffer  == NULL )
+	{
+		buffer = mini_calloc(1,BUF_SIZE);
+		if(buffer == NULL)
+		{
+			return;
+		}
+	}
+	size_t i = 0;
+	while(msg[i] != 0)
+	{
+		buffer[ind] = msg[i];
+		ind++;
+		if(ind == BUF_SIZE || msg[i] =='\n')
+		{
+			mini_flush_stdout();
+		}
+		i++;
+	}
 }
 
 /* Exercice 14 (etape 2). */
 int mini_flush_stdout(void)
 {
-	return -1;
+	if(buffer == NULL || ind == 0)
+	{
+		return 0;
+	}
+	if(mini_write_all(STDOUT_FILENO,buffer,ind) == -1)
+	{
+		return -1;
+	}
+	ind  = 0;
+	return 0;
 }
 
 /* Exercices 17 et 18. */
