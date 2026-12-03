@@ -90,3 +90,12 @@ Les quatre write correspondent ainsi aux appels à mini_printf :
 - 4ème write : dû à mini_exit - il vide le tampon qui contenait "fin sans retour"
 
 Sans tampon, il y aurait eu six write (un pour chaque appel à mini_printf). Le tampon permet de regrouper plusieurs écritures en un seul appel système .
+
+
+Exercice 18
+
+1. Quand on tape "Maximilien" (8 lettres ou plus), le programme affiche après « Bonjour » des caractères aléatoires ou des parties de la mémoire qui ne devraient pas être là. En relançant plusieurs fois, le résultat change car le contenu de la mémoire après le tableau varie.
+
+2. Ce qu'on voit s'explique ainsi : mini_printf sait où s'arrêter dans une chaîne en cherchant le caractère '\0' (terminateur nul). Après un read de 8 caractères sans correction, le tableau nom contient exactement ces 8 octets lus, mais PAS de '\0' à la fin. Quand mini_printf essaie d'afficher nom, elle avance jusqu'à trouver un '\0' par hasard dans la mémoire qui suit le tableau, ce qui provoque l'affichage de caractères aléatoires. Après la correction (ajout du '\0' par mini_scanf), le programme ne déborde plus car la chaîne est correctement terminée.
+
+3. Avec Bob, une ligne vide apparaît après « Bonjour Bob » parce que read inclut le caractère '\n' (retour à la ligne) dans ce qu'il lit. Quand l'utilisateur tape "Bob" puis Entrée, read lit "Bob\n". Notre mini_scanf ajoute le '\0' à la fin, donc le tableau contient "Bob\n\0". Quand mini_printf affiche cette chaîne, elle affiche "Bob" puis le '\n' provoque un passage à la ligne, ce qui crée la ligne vide apparente.

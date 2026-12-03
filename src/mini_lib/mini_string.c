@@ -50,11 +50,13 @@ int mini_flush_stdout(void)
 /* Exercices 17 et 18. */
 ssize_t mini_scanf(char *buffer, size_t size_buffer)
 {
-	ssize_t n = read(STDOUT_FILENO, buffer, size_buffer);
+	/* Exercices 17 et 18. */
+	ssize_t n = read(STDOUT_FILENO, buffer, size_buffer - 1);
 	if (n  == -1)
 	{
 		return -1;
 	}
+	buffer[n] = '\n'; //ex0 18
 	return n;
 }
 
